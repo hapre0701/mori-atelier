@@ -1,0 +1,184 @@
+/* 2026-12-17 선반, 병을 고르는 장면, 이름표, 코르크에서 같은 유리와 종이를 쓴다.
+   600×940 안에서 유리의 중심은 (.459, .544). 마개를 연 다음에만 카메라가 움직인다. */
+#journey .gate-item{display:none}
+#journey.art-path:is([data-cam=jar],[data-cam=tag],[data-cam=cork],[data-cam=enter]){
+  --sk:var(--art-scale,1);--tx:50vw;--ty:52dvh;--jy:var(--ty);--fx:-.041;--fy:.074;--tilt:1
+}
+#journey.art-path:is([data-cam=tag],[data-cam=cork],[data-cam=enter]){--tilt:0}
+#journey.art-path:is([data-cam=tag],[data-cam=cork]) :is(canvas:not(.jdust,.jfacet,.jroom),.jbg){transform:none}
+#journey.art-path:is([data-cam=jar],[data-cam=tag],[data-cam=cork],[data-cam=enter]) .jmeasure{
+  height:min(74dvh,calc(var(--ty) + var(--art-width) * .586))
+}
+#journey.art-path:not(.in-aisle)::before{
+  background:linear-gradient(to top,rgba(8,6,5,.78),rgba(8,6,5,0) 46%),linear-gradient(90deg,rgba(8,6,5,.6),rgba(8,6,5,0) 38%)
+}
+
+/* 천에서 돌아온 색은 아랫면과 유리 옆면에만 얹는다. 유리의 반사, 종이, 코르크는 각기 다른 광택. */
+#journey.art-path:not(.in-aisle) .jjar::before{
+  inset:-22% -91% -12% -99%;opacity:calc(.79 + var(--heat,0) * .21);
+  background:radial-gradient(ellipse 44% 44% at 52% 56%,#efa25c30 0%,#df97571f 27%,#cc85400b 56%,transparent 87%)
+}
+#journey.art-path:not(.in-aisle) .jjar::after{
+  left:-42%;right:-34%;top:88.4%;height:16%;opacity:calc(.68 + var(--heat,0) * .32);
+  background:radial-gradient(ellipse 46% 44% at 54% 46%,#edb98352,#eba9681a 54%,transparent 100%)
+}
+#journey.art-path .jbottle{--bounce:211 168 111;--fill:132 71 36}
+#journey.art-path .jbottle[data-id=moss]{--bounce:186 177 117;--fill:102 79 42}
+#journey.art-path .jbottle[data-id=wave]{--bounce:198 161 111;--fill:113 83 58}
+#journey.art-path .jbottle[data-id=blanket]{--bounce:236 157 105;--fill:134 71 47}
+#journey.art-path .jbottle[data-id=cloud]{--bounce:214 196 172;--fill:112 93 79}
+#journey.art-path .jbottle[data-id=pool]{--bounce:155 147 157;--fill:61 70 105}
+#journey.art-path:not(.in-aisle) .jbody>img{filter:saturate(.83) sepia(.16) brightness(.9) contrast(1.045)}
+#journey.art-path:not(.in-aisle) .jbody::before{
+  background:
+    linear-gradient(180deg,#260f0426 20%,transparent 38%,transparent 77%,rgb(var(--fill) / .16) 88%,#1a0d06a8 94.6%,#100806cc 95.6%),
+    radial-gradient(ellipse 26% 47% at 12% 50%,#4b230e62 8%,#71381337 43%,transparent 100%),
+    linear-gradient(90deg,#37180365 8%,transparent 14%,transparent 63%,#9b531729 75%,#e6915247 80%,#36180766 84%)
+}
+#journey.art-path:not(.in-aisle) .jbody::after{
+  opacity:.74;
+  background:radial-gradient(ellipse 3% 27% at calc(79% + var(--glint) * .33) 58%,#ffd59768,transparent 87%),
+    radial-gradient(ellipse 28% 29% at 54% 40%,#f8aa6530,transparent 92%),
+    radial-gradient(ellipse 12% 36% at 16% 79%,rgb(var(--bounce) / .29),transparent 78%),
+    radial-gradient(ellipse 39% 5% at 53% 92%,rgb(var(--bounce) / .26),transparent 90%)
+}
+#journey.art-path:not(.in-aisle) .jbody{filter:drop-shadow(-.52cqw 1.3cqw 2.8cqw #0f050247)}
+#journey.art-path:not(.in-aisle) .jcap img{filter:saturate(.76) sepia(.13) brightness(.78)}
+#journey.art-path:not(.in-aisle) .jcap::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  mask:var(--stopper) center/100% 100% no-repeat;-webkit-mask:var(--stopper) center/100% 100% no-repeat;
+  background:linear-gradient(90deg,#3919095e 18%,transparent 52%,#ffb36b26 74%),linear-gradient(transparent 15%,#270e0050 21%)
+}
+#journey.art-path:not(.in-aisle) .jjar:not(.at-paper):not(.on-paper) .jbottle.on .jpaper{filter:drop-shadow(.27cqw .47cqw .36cqw #28110586) drop-shadow(-.9cqw 1.2cqw 1.8cqw #230d0659) brightness(.86) sepia(.20)}
+#journey.art-path:not(.in-aisle) .jbottle::before{
+  top:85.8%;height:16.4%;width:149%;left:-28.5%;filter:blur(1.05cqw);
+  background:radial-gradient(ellipse 44% 36% at 45% 51%,#170c04ab 4%,#1a0e0852 54%,transparent 95%),
+    radial-gradient(ellipse 40% 41% at 63% 54%,rgb(var(--bounce) / .21),transparent 100%)
+}
+#journey.art-path:not(.in-aisle) .jbottle::after{
+  top:90.5%;height:8%;width:87%;left:2.5%;filter:blur(.8cqw);opacity:.79;
+  background:radial-gradient(ellipse 49% 46% at 48% 45%,#070302d6 17%,#0b050381 54%,transparent 96%)
+}
+#journey.art-path:not(.in-aisle) .jfacet{opacity:.74}
+#journey.art-path[data-cam=jar] .jtip{visibility:hidden}
+#journey.art-path[data-cam=jar] .jpoem{
+  position:absolute;clip-path:none;overflow:visible;inset:calc(var(--ty) - var(--art-width) * .69 - 3dvh) auto auto 50%;
+  width:max-content;height:auto;transform:translate(-50%,-100%);text-align:center;font:400 clamp(14px,1.25vw,20px)/1.65 var(--serif);white-space:nowrap;max-width:90vw
+}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc{position:absolute;top:auto;left:4vw;bottom:7dvh;right:auto;width:min(420px,34vw);height:auto;max-height:none;display:block;transform:none;translate:none;transition:opacity .3s ease,transform .35s ease;text-align:left;pointer-events:auto}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc.out{transform:translateY(10px);opacity:0;pointer-events:none}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc small{font:400 13px/normal var(--latin);letter-spacing:.1em;display:inline;color:var(--cream2)}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc small:not(:empty)+h2{margin:12px 0 0;font:400 clamp(26px,2.3vw,34px)/1.3 var(--serif);letter-spacing:normal;color:var(--white);text-wrap:balance;text-align:left}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jt{margin:0}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jt p{margin-top:14px;max-width:21em;font:300 clamp(15px,1.15vw,17px)/1.75 var(--serif);letter-spacing:normal;color:var(--cream);text-wrap:pretty}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jacts{margin-top:24px;justify-content:flex-start}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jacts .cta{display:inline-block;min-height:0;min-width:0;font:400 12px/normal var(--sans);letter-spacing:.06em;color:#14110e;background:var(--white);padding:11px 22px;border-radius:0;box-shadow:none;text-decoration:none;transition:background .3s}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jacts .cta:hover{background:#fff}
+#journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .cta::after{display:none}
+#journey.art-path .gate-item{display:list-item;order:-1}
+#journey.art-path .jr{inset:50% 4vw auto auto;width:auto;transform:translateY(-50%);display:grid;grid-template-columns:auto;gap:12px;list-style:none;z-index:3}
+#journey.art-path .jr::before{content:"";position:absolute;z-index:-1;inset:-40% -12vw;pointer-events:none;background:radial-gradient(ellipse closest-side at 54% 58%,#1209068c,transparent)}
+#journey.art-path .jr button{padding:4px 0;min-height:0;height:auto;gap:12px;flex-direction:row;justify-content:flex-end;text-shadow:0 1px 5px #110600;opacity:.55;color:var(--cream);font:400 12px/normal var(--latin);letter-spacing:.1em;transition:opacity .3s}
+#journey.art-path .jr button em,#journey.art-path .jr button.on::before{display:none}
+#journey.art-path .jr button::after{position:static;inset:auto;box-shadow:0 1px 4px #11060080;width:16px;height:1px;background:currentColor;transition:width .4s ease}
+#journey.art-path .jr button:hover{opacity:.8;color:var(--cream)}
+#journey.art-path .jr button.on{opacity:1;color:var(--cream)}
+#journey.art-path .jr button.on::after{width:34px;background:currentColor}
+#journey.art-path .jr button.visited::before{display:block;content:"";position:absolute;width:4px;height:4px;inset:50% auto auto -7px;background:var(--amber);transform:translateY(-50%);border-radius:50%;box-shadow:0 0 7px #d9864e99}
+/* 번호와 왼쪽 아래의 글은 고정하고 다음 동작만 교체한다. */
+#journey.art-path:is([data-mode=tag],[data-mode=cork]):not(.in-aisle) .jr{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s,visibility 0s}
+#journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc{width:min(382px,33vw)}
+#journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc small:not(:empty)+h2{
+  clip-path:none;position:static;width:auto;height:auto;overflow:visible;white-space:normal;font-size:clamp(21px,1.94vw,30px)
+}
+#journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc .jacts{gap:5px 18px;margin-top:18px;justify-content:flex-start}
+#journey.art-path .jc .jacts .ghost{font:400 13px/1.6 var(--sans);padding:6px 0;min-height:38px;color:var(--cream);text-underline-offset:5px;text-decoration-color:#efddc238}
+#journey.art-path .jc .jacts .ghost:hover{color:var(--white);text-decoration-color:currentColor}
+#journey.art-path[data-mode=tag] .jmood>button{
+  min-height:clamp(43px,5.9dvh,54px);padding:7px 0;gap:8px;text-align:left;word-break:keep-all;
+  font:400 clamp(14px,1.1vw,17px)/1.5 var(--serif);letter-spacing:0
+}
+#journey.art-path[data-mode=tag] .jmood>button::after{width:19px}
+#journey.art-path[data-mode=tag] .jmood>button:is(:focus-visible,.picked){padding-left:7px}
+@media(hover:hover){#journey.art-path[data-mode=tag] .jmood>button:hover{padding-left:7px}}
+#journey.art-path[data-mode=tag] .jown{gap:7px;padding:8px 0}
+#journey.art-path[data-mode=tag] .jown .jtag input{height:43px;font-size:16px;padding-left:8px}
+#journey.art-path[data-mode=tag] .jown .cta{padding:10px 13px;min-height:43px}
+#journey.art-path[data-mode=tag] .jown .cta:disabled{opacity:.45}
+#journey.art-path[data-mode=cork] .jcue{top:48%;height:19%}
+#journey.art-path .jr .gate-item button{white-space:nowrap}
+#journey.art-path .jr button:focus-visible{opacity:1}
+#journey.art-path.in-aisle .jr{visibility:hidden;pointer-events:none}
+@media(max-width:1050px) and (min-width:761px){
+  #journey.art-path[data-mode=tag] .jcount{display:none}
+  #journey.art-path[data-mode=tag] .jtag input{padding-right:6px}
+  #journey.art-path[data-mode=tag] .jown .cta{padding-inline:10px}
+}
+@media(max-width:760px){
+  #journey.art-path:is([data-cam=jar],[data-cam=tag],[data-cam=cork],[data-cam=enter]){--ty:42dvh}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc{inset:auto 16px max(24px,env(safe-area-inset-bottom));width:auto;pointer-events:none}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .cta{pointer-events:auto}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc small:not(:empty)+h2{font-size:22px}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jt p{font-size:14px;margin-top:8px}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jacts{margin-top:16px}
+  #journey.art-path .jr{right:10px;gap:2px;top:42%}
+  #journey.art-path .jr button{padding-block:0}
+  #journey.art-path .jr .gate-item button{letter-spacing:.04em}
+  #journey.art-path[data-mode=tag] .jc .jcount{font-size:11px;right:6px}
+  #journey.art-path[data-mode=tag] .jc .jtag input{padding-right:47px}
+  #journey.art-path[data-mode=tag] .jc .jtag input:placeholder-shown{padding-right:7px}
+  #journey.art-path .jr button{font-size:10px;gap:7px;width:49px;min-height:33px;opacity:.7}
+  #journey.art-path .jr button::after{width:10px}
+  #journey.art-path .jr button.on::after{width:18px}
+  #journey.art-path[data-cam=jar] .jpoem{top:calc(var(--ty) - var(--art-width) * .68 - 2dvh);font-size:14px;line-height:1.45}
+}
+@media(max-width:760px) and (max-height:660px){
+  #journey.art-path:is([data-cam=jar],[data-cam=tag],[data-cam=cork],[data-cam=enter]){--ty:39dvh}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc{bottom:max(13px,env(safe-area-inset-bottom))}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc small:not(:empty)+h2{font-size:19px;margin-top:6px}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jt p{line-height:1.48;margin-top:5px}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jacts{margin-top:10px}
+  #journey.art-path[data-cam=jar] .jpoem{top:10vh;transform:translate(-50%,0);font-size:13px}
+}
+@media(max-height:475px) and (orientation:landscape){
+  #journey.art-path:is([data-cam=jar],[data-cam=tag],[data-cam=cork],[data-cam=enter]){--ty:53dvh}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc{inset:auto auto 6dvh 4vw;width:33vw;pointer-events:auto}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc small:not(:empty)+h2{font-size:clamp(16px,2.5vw,20px);margin-top:7px}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jt p{font-size:13px;line-height:1.45;margin-top:6px}
+  #journey.art-path:is([data-mode=jar],[data-mode=tag],[data-mode=cork]) .jc .jacts{margin-top:12px}
+  #journey.art-path[data-cam=jar] .jpoem{left:65%;right:10%;top:50%;transform:translateY(-50%);font-size:13px;width:auto;white-space:normal;text-wrap:balance}
+  #journey.art-path .jr{gap:2px}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:760px) and (min-height:476px){
+  #journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc{inset:auto 18px max(18px,env(safe-area-inset-bottom));width:auto;pointer-events:auto}
+  #journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc::before{display:none}
+  #journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc .jacts{margin-top:13px;gap:4px 16px}
+  #journey.art-path[data-mode=tag] .jmood>button{font-size:15px;min-height:44px}
+  #journey.art-path[data-mode=tag] .jown{padding-block:5px}
+  #journey.art-path[data-mode=tag] .jc:has(.jown:focus-within){top:auto;bottom:max(18px,env(safe-area-inset-bottom))}
+  #journey.art-path[data-mode=tag] .jc:has(.jown:focus-within) small{display:none}
+  #journey.art-path[data-mode=tag] .jc:has(.jown:focus-within) .jacts{margin:0}
+  #journey.art-path .jr button.on{opacity:1}
+}
+@media(max-width:760px) and (max-height:720px) and (orientation:portrait){
+  #journey.art-path[data-cam=tag]{--ty:34dvh}
+  #journey.art-path[data-mode=tag] .jr{top:34%}
+  #journey.art-path[data-mode=tag] .jc{bottom:max(10px,env(safe-area-inset-bottom))}
+  #journey.art-path[data-mode=tag] .jc .jacts{margin-top:8px}
+  #journey.art-path[data-mode=tag] .jmood>button{min-height:39px;font-size:14px}
+}
+@media(max-height:475px) and (orientation:landscape){
+  #journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc{inset:auto auto 5dvh 4vw;width:34vw}
+  #journey.art-path:is([data-mode=tag],[data-mode=cork]) .jc .jacts{margin-top:9px;gap:3px 14px}
+  #journey.art-path .jr{top:50%}
+  #journey.art-path .jr button{min-height:27px}
+  #journey.art-path[data-mode=tag] .jmood>button{min-height:36px;padding-block:5px;font-size:13px}
+  #journey.art-path[data-mode=tag] .jown{gap:4px;padding-block:4px}
+  #journey.art-path[data-mode=tag] .jown .cta{padding-inline:7px}
+  #journey.art-path .jc .jacts .ghost{font-size:12px}
+  #journey.art-path[data-mode=tag] .jc:has(.jown:focus-within){top:auto;bottom:6dvh}
+}
+@media(prefers-reduced-motion:reduce){
+  #journey.art-path:not(.in-aisle) .jjar,#journey.art-path:not(.in-aisle) .jbottle.on{transition:none}
+  #journey.art-path:not(.in-aisle):has(.jc.out) .jjar{opacity:1}
+}

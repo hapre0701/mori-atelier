@@ -1,0 +1,75 @@
+/* 2026-12-17 팀의 기존 질문을 옮김. 매장, 번호와 병, 촉감 화면의 스타일은 별도 유지. */
+#passage .passage-question {
+  --hair:#f7dfba50;--paper:#f6e9d2;--amber:#efc58e;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 14'%3E%3Cpath d='M1 7H28L21 1M28 7L21 13' fill='none' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E");
+  position:absolute;left:6vw;top:51dvh;transform:translateY(-50%);width:min(39vw,522px);
+  text-align:left;color:#fff7e9;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .23s ease,visibility 0s .24s
+}
+#passage .passage-question h2{
+  font:400 clamp(27px,2.65vw,50px)/1.42 var(--serif);letter-spacing:-.04em;text-wrap:balance
+}
+#passage .passage-question .jmood{margin-top:28px;border-top:1px solid var(--hair)}
+#passage .jmood button{
+  display:flex;align-items:center;gap:15px;width:100%;min-height:clamp(48px,8.75dvh,84px);
+  padding:3px 6px 3px 2px;border-bottom:1px solid var(--hair);text-align:left;
+  font:400 clamp(17px,1.45vw,23px)/1.5 var(--serif);letter-spacing:-.02em;color:var(--paper);
+  transition:color .3s,padding .3s;text-shadow:0 1px 3px #1208069e
+}
+#passage .jmood button::after{
+  content:"";flex:none;width:24px;height:13px;margin-left:auto;background:var(--amber);
+  mask:var(--arrow) center/contain no-repeat;opacity:0;translate:-8px 0;transition:opacity .3s,translate .3s
+}
+#passage .jmood button:is(:hover,:focus-visible){
+  color:white;background:linear-gradient(90deg,#e9a25c2e,#e9a25c0d 70%,transparent);padding-left:14px
+}
+#passage .jmood button:is(:hover,:focus-visible)::after{opacity:1;translate:0 0}
+#passage .passage-question .jacts{display:flex;align-items:center;gap:16px;margin-top:16px}
+#passage .passage-question .ghost{min-height:44px;padding:6px 2px;font:400 clamp(15px,1.1vw,18px)/1.5 var(--sans);color:var(--paper);
+  text-decoration:underline;text-decoration-color:#f7dfba66;text-decoration-thickness:1px;text-underline-offset:7px}
+#passage .passage-question .jback{display:grid;place-items:center;width:44px;height:44px;opacity:.78;margin-left:-10px}
+#passage .jback svg{width:23px;height:23px}
+#passage .jback:hover{opacity:1}
+#passage::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .36s;
+  background:linear-gradient(90deg,#100a06d9 0%,#100905bf min(37vw,595px),transparent 74%)
+}
+#passage.asking::after{opacity:1}
+#passage.asking .passage-question{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease .15s}
+#passage.first.asking :is(.jc,.jhint,.jr){opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,visibility 0s .22s}
+#passage.first:not(.asking):not(.intro):not(.moving) .jhint{pointer-events:auto;cursor:pointer}
+#passage :is(.jhint,.jr button,.passage-question button):focus-visible{outline:1px solid currentColor;outline-offset:3px}
+#passage .jhint[hidden]{display:none}
+#passage.first:not(.asking):not(.intro) .jc{cursor:pointer}
+#passage.intro .jhint{opacity:0}
+@media(max-width:760px){
+  #passage .passage-question{left:7vw;width:min(86vw,465px);top:auto;bottom:max(6dvh,env(safe-area-inset-bottom));transform:none}
+  #passage .passage-question .jmood{margin-top:18px}
+  #passage .jmood button{min-height:clamp(45px,7.5dvh,68px)}
+  #passage::after{background:linear-gradient(0deg,#0c0806d6 0%,#130c08bf 51%,#170d076e 70%,transparent 87%)}
+}
+@media(max-height:605px){
+  #passage .passage-question{top:53dvh;bottom:auto;transform:translateY(-50%)}
+  #passage .passage-question h2{font-size:clamp(20px,4dvh,26px)}
+  #passage .passage-question .jmood{margin-top:10px}
+  #passage .jmood button{font-size:16px;min-height:clamp(39px,8.25dvh,47px)}
+  #passage .passage-question .jacts{margin-top:5px}
+}
+@media(orientation:landscape) and (max-height:490px){
+  #passage::after{background:#0e0906ad}
+  #passage .passage-question{display:grid;grid-template-columns:37% 55%;column-gap:8%;width:88vw;left:6vw;top:55dvh;align-items:end}
+  #passage .passage-question .jmood{margin:0;grid-area:1/2/3/3}
+  #passage .passage-question .jacts{margin:0;align-self:start;gap:3px}
+  #passage .passage-question .ghost{font-size:13px}
+  #passage .jmood button{font-size:clamp(13px,2.4vw,16px);min-height:clamp(31px,11.2dvh,44px);gap:3px}
+}
+@media(max-height:410px) and (orientation:portrait){
+  #passage .passage-question{top:56dvh}
+  #passage .jmood button{min-height:32px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #passage .passage-question,#passage .jmood button,#passage::after{transition:none}
+}
+#passage .jmood button.visited::before{content:"";width:5px;height:5px;position:absolute;left:-12px;border-radius:50%;background:#efc58e;box-shadow:0 0 9px #e6a85a}
+#passage .jmood button{position:relative}
+#passage.intro .jr{pointer-events:none}
