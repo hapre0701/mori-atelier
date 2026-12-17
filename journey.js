@@ -822,7 +822,8 @@ export function createJourney({ kinds, onPick, onExit, onCover, offer, primeBott
   // 2026-12-17 홀에서 병을 직접 누르는 길은 유지하고, 답을 고른 경우에는 해당 선반 앞에서 멈춘다.
   async function walkTo(id,view,back=false) {
     const current=++intro;
-    busy=true;queued=null;shelfOrigin=true;
+    // 아트 여정에서 선반은 병을 꺼내는 연출에만 쓴다. 뒤로 가기는 항상 '안쪽'으로.
+    busy=true;queued=null;shelfOrigin=!gallery;
     aisle=view;if (!back) room.classList.remove('here');
     const n=id || lit;
     mode=back?'replace':'walk';
@@ -845,7 +846,8 @@ export function createJourney({ kinds, onPick, onExit, onCover, offer, primeBott
     stopLooking();
     root.classList.remove('walking','returning');
     if (id) return receive(id);
-    gallery?.route(false);
+    // 꺼내다 위로 되밀거나 터치가 취소돼도 예전 '병 꺼내기' 목록을 열지 않는다.
+    if (gallery) return question({direct:true});
     browsing=true;
     root.classList.add('at-rack');
     if (back) {
@@ -899,6 +901,7 @@ export function createJourney({ kinds, onPick, onExit, onCover, offer, primeBott
     if (!moved || !active || intro!==current) return;
     startDetail();
     endAisle();
+    if (gallery) room.classList.remove('here');
     onCover?.(true);
     scenery(n,0);
     const arrival=turn('jar',64);
