@@ -1,29 +1,61 @@
-// 브금: 가게에 들어갈 때부터 작게 깔림. 촉감 풍경이 열리면 touch.js가 level(0)으로 끄고, 병에 다시 담으면 되돌림.
-// 바깥 틀(index.html)에 하나만 두고 안쪽 화면(app.html)이 그것을 빌려 씀 → 다른 병으로 넘어가며 안쪽 화면이 새로 불려도 음악은 끊기지 않음.
-// app.html만 따로 열면 여기서 직접 만듦.
+// MORI · 접어 둔 온기. 바깥 틀이 음악 한 곡을 맡고, 안쪽 화면은 같은 재생기를 쓴다.
+// app.html을 직접 연 경우에도 아래 재생기를 그대로 사용한다.
 (() => {
-  let up; try { up = parent !== window && parent.moriBgm; } catch { /* 다른 사이트 안에 들어가 있으면 빌릴 수 없음 */ }
-  // 2026-12-15 웹 오디오가 없는 브라우저에서도 문을 열고 끝까지 둘러볼 수 있게 함.
+  let up;
+  try { up = parent !== window && parent.moriBgm; } catch { /* 외부 사이트의 프레임 */ }
   const Context = window.AudioContext || window.webkitAudioContext;
   const mute = document.getElementById('mute');
   if (!Context && mute) mute.hidden = true;
-  // 2026-12-16 app.html을 바로 연 때도 같은 탭에서 병을 돌려놓으며 꺼 둔 소리가 살아나지 않게 함.
-  let quiet = false;
+  if (up) { window.moriBgm = up; return; }
+
+  // mp3 인코딩 지연이 조금 달라도 이 구간 안에서 같은 음으로 자연스럽게 이어진다.
+  const track = 'touch/sound/mori-warmth.mp3';
+  const offset = 0.24, period = 55.2;
+  let quiet = false, loading = false, playing = false;
   try { quiet = sessionStorage.getItem('mori-muted') === '1'; } catch { /* 지금 화면만 기억 */ }
-  window.moriBgm = up || {
+
+  window.moriBgm = {
     ac: null, g: null, k: 1, muted: quiet,
     start() {
       if (!Context) return;
-      if (this.ac) return this.ac.resume().catch(() => {});   // 이미 틀었으면 크기는 건드리지 않음(촉감 화면은 손이 닿을 때마다 이걸 불러서, 여기서 크기를 올리면 꺼 둔 브금이 되살아남)
-      try { this.ac = new Context(); } catch { return; }
-      this.g = this.ac.createGain(); this.g.gain.value = 0; this.g.connect(this.ac.destination);
-      fetch('touch/sound/bgm_b.mp3').then((r) => r.arrayBuffer()).then((a) => this.ac.decodeAudioData(a)).then((b) => {
-        const s = this.ac.createBufferSource(); s.buffer = b; s.loop = true; s.connect(this.g); s.start(); this.level(this.k, 1.2);
-      }).catch(() => {});
+      if (!this.ac) {
+        try {
+          this.ac = new Context();
+          this.g = this.ac.createGain();
+          this.g.gain.value = 0;
+          this.g.connect(this.ac.destination);
+        } catch { return; }
+      }
+      const ac = this.ac;
+      if (ac.state !== 'running') ac.resume().catch(() => {});
+      if (loading || playing || this.muted) return;
+      loading = true;
+      fetch(track).then((r) => {
+        if (!r.ok) throw new Error('MORI music ' + r.status);
+        return r.arrayBuffer();
+      }).then((a) => ac.decodeAudioData(a)).then((buffer) => {
+        if (buffer.duration < offset + period) throw new Error('Incomplete MORI music');
+        const s = ac.createBufferSource();
+        s.buffer = buffer;
+        s.loop = true;
+        s.loopStart = offset;
+        s.loopEnd = offset + period;
+        s.connect(this.g);
+        s.start(0, offset);
+        playing = true;
+        // 로딩 중 병에 들어갔거나 소리를 껐다면 그 상태로 시작한다.
+        this.level(this.k, 1.2);
+      }).catch(() => { /* 일시적인 네트워크 오류가 나면 다음 입력 때 재시도한다. */ })
+        .finally(() => { loading = false; });
     },
-    level(k, tc = 0.8) { this.k = k; this.g?.gain.setTargetAtTime(this.muted ? 0 : 0.3 * k, this.ac.currentTime, tc); },   // k: 0~1 크기, tc: 바뀌는 빠르기(초)
+    level(k, tc = 0.8) {
+      this.k = k;
+      if (playing) this.g.gain.setTargetAtTime(this.muted ? 0 : 0.3 * k, this.ac.currentTime, tc);
+    },
     mute(m) {
-      this.muted = !!m; this.level(this.k, 0.05);
+      this.muted = !!m;
+      if (!this.muted) this.start();
+      this.level(this.k, 0.05);
       try {
         if (this.muted) sessionStorage.setItem('mori-muted','1');
         else sessionStorage.removeItem('mori-muted');

@@ -11,7 +11,7 @@
 <body>
 <!-- 바깥 틀: 브금만 들고 있고, 실제 화면(app.html)은 안쪽에 띄움. 다른 병으로 넘어갈 때 안쪽만 새로 불려서 음악이 끊기지 않음 -->
 <script>if (parent !== window) location.replace('app.html' + location.search);   // 안쪽 화면의 링크(./?k=…)가 이 틀을 또 부르면 곧장 실제 화면으로 넘김</script>
-<script src="bgm.js"></script>
+<script src="bgm.js?v=warmth-1"></script>
 <iframe id="app" title="mori, 촉감을 보관하는 가게" allow="autoplay"></iframe>
 <script>
   const app = document.getElementById('app');
